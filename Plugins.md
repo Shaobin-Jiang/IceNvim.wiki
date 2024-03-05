@@ -13,6 +13,7 @@ IceNvim comes with the following colorschemes (and their variants; for details, 
 - [ayu theme](https://github.com/Luxed/ayu-vim)
 - [github theme](https://github.com/projekt0n/github-nvim-theme)
 - [gruvbox theme](https://github.com/ellisonleao/gruvbox.nvim)
+- [kanagawa theme](https://github.com/rebelot/kanagawa.nvim)
 - [nightfox theme](https://github.com/EdenEast/nightfox.nvim)
 - [tokyonight theme](https://github.com/folke/tokyonight.nvim) (this is the first theme I used for neovim btw)
 
