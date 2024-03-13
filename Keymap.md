@@ -139,3 +139,8 @@ This part relies on the telescope.nvim plugin.
 | <kbd>&lt;leader&gt;uu</kbd> | toggle undo tree | normal |
 | <kbd>&lt;leader&gt;uz</kbd> | toggle zen mode | normal |
 
+## Misc
+
+| key | description | modes |
+| :-: | :---------: | :---: |
+| <kbd>&lt;C-k&gt;&lt;C-t&gt;</kbd> | open colorscheme picker | normal |
