@@ -28,11 +28,11 @@ Some of the packages might be under different names with different package manag
 
 On Windows:
 
-`git clone https://github.com/Shaobin-Jiang/neovim "$env:LOCALAPPDATA\nvim"`
+`git clone https://github.com/Shaobin-Jiang/IceNvim "$env:LOCALAPPDATA\nvim"`
 
 On Linux:
 
-`git clone https://github.com/Shaobin-Jiang/neovim ~/.config/nvim`
+`git clone https://github.com/Shaobin-Jiang/IceNvim ~/.config/nvim`
 
 You can then run `nvim` in your terminal. IceNvim will still have some additional downloads to finish.
 
