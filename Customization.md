@@ -168,5 +168,7 @@ You can also set a colorscheme in `Ice.colorscheme` (notice the missing "s" comp
 
 There also other keys in `Ice` already taken. For now, they include:
 
+- `Ice.auto_chdir`: set to false to disable automatic root directory switching
+- `Ice.chdir_root_pattern`: a table containing patterns that determine a root directory
 - `Ice.chdir_exclude_filetype`: a table containing the file types not to enable automatic root directory switching for
 - `Ice.chdir_exclude_buftype`: a table containing the buffer types not to enable automatic root directory switching for
