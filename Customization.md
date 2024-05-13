@@ -168,7 +168,57 @@ You can also set a colorscheme in `Ice.colorscheme` (notice the missing "s" comp
 
 There also other keys in `Ice` already taken. For now, they include:
 
-- `Ice.auto_chdir`: set to false to disable automatic root directory switching
-- `Ice.chdir_root_pattern`: a table containing patterns that determine a root directory
-- `Ice.chdir_exclude_filetype`: a table containing the file types not to enable automatic root directory switching for
-- `Ice.chdir_exclude_buftype`: a table containing the buffer types not to enable automatic root directory switching for
+### `Ice.auto_chdir`
+
+Whether to enable automatic root directory switching. The default value is `true`.
+
+### `Ice.chdir_root_pattern`
+
+A table containing patterns that determine a root directory. The default pattern is:
+
+```lua
+{
+    ".git",
+    "package.json",
+    ".prettierrc",
+    "tsconfig.json",
+    "pubspec.yaml",
+    ".gitignore",
+    "stylua.toml",
+    "README.md",
+}
+```
+
+### `Ice.chdir_exclude_filetype`
+
+A table containing the file types not to enable automatic root directory switching for. The default value is:
+
+```lua
+{ "NvimTree", "help" }
+```
+
+### `Ice.chdir_exclude_buftype`
+
+A table containing the buffer types not to enable automatic root directory switching for. The default value is:
+
+```lua
+{ "terminal", "nofile" }
+```
+
+### `Ice.ft`
+
+A table that defines what to do when a specific filetype is detected. For example, if you want to set `colorcolumn` to 120, you can do this:
+
+```lua
+Ice.ft.javascript = function()
+    vim.wo.colorcolumn = "120"
+end
+```
+
+If you want to disable colorcolumn in neogit, you can do this:
+
+```lua
+Ice.ft["Neogit*"] = function()
+    vim.wo.colorcolumn = ""
+end
+```
