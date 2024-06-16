@@ -222,3 +222,30 @@ Ice.ft["Neogit*"] = function()
     vim.wo.colorcolumn = ""
 end
 ```
+
+## `lua/custom` is Included in `runtimepath`
+
+Neovim looks for such folders as `queries`, `ftplugin`, `spell`, etc., in your `runtimepath`. Typically, if one wishes to override the default treesitter queries or ftplugins or other things already set up by neovim, they would need to create the corresponding directory under their config directory.
+
+However, that would prove inconvenient for IceNvim users as these new files would then be tracked by git and cause a lot of trouble. So the better way is to place the folders under `lua/custom` as well. For example, where you should have `~/.config/nvim/queries/markdown/highlights.scm`, with IceNvim, it should be placed at `~/.config/nvim/queries/lua/custom/queries/markdown/highlights.scm`:
+
+```txt
+📂 nvim
+|-- 📂 after
+|-- 📂 ftplugin
+|-- 📂 lua
+    |-- 📂 core
+    |-- 📂 custom
+        |-- 📄 init.lua
+        |-- 📄 file-loaded-in-init.lua
+        |-- 📂 queries
+            |-- 📂 markdown
+                |-- 📄 highlights.scm
+    |-- 📂 plugins
+|-- 📂 screenshots
+|-- 📄 .gitignore
+|-- 📄 .stylua.toml
+|-- 📄 LICENSE
+|-- 📄 README.md
+|-- 📄 init.lua
+```
