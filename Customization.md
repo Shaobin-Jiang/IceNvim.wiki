@@ -223,6 +223,10 @@ Ice.ft["Neogit*"] = function()
 end
 ```
 
+### `Ice.symbols`
+
+A table that defines the nerd font icons for such symbols as function / number / object / string / ...
+
 ## `lua/custom` is Included in `runtimepath`
 
 Neovim looks for such folders as `queries`, `ftplugin`, `spell`, etc., in your `runtimepath`. Typically, if one wishes to override the default treesitter queries or ftplugins or other things already set up by neovim, they would need to create the corresponding directory under their config directory.
