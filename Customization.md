@@ -223,6 +223,16 @@ Ice.ft["Neogit*"] = function()
 end
 ```
 
+Some filetypes have default callbacks. If you want to add your own callback to them instead of just overriding them, you can use the `Ice.ft:set()` method:
+
+```lua
+Ice.ft:set("typst", function ()
+    vim.wo.colorcolumn = "120"
+end)
+```
+
+You can use the `Ice.ft:set()` method on filetypes that do not have default values as well. Beware that it is `:set()` instead of `.set()` though.
+
 ### `Ice.symbols`
 
 A table that defines the nerd font icons for such symbols as function / number / object / string / ...
