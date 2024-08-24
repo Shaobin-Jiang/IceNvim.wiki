@@ -69,49 +69,52 @@ Ice.plugins.bufferline = nil
 
 ## Lsp
 
-Lsp-related configurations are stored in `Ice.lsp`. You can check out the defaults at `lua/plugins/lsp.lua`. Some important fields are:
+Lsp-related configurations are stored in `Ice.lsp`. You can check out the defaults at `lua/lsp/config.lua`.
 
-### `Ice.lsp.ensure_installed`
+`Ice.lsp` is a table that maps a table to each server whose name you can find in mason, like `css-lsp` and `lua-language-server`. Each of these tables might contain these fields:
 
-A table containing the lsp / dap / formatter / linter to automatically install; you can find the name by calling `Mason`.
+### `formatter`
 
-### `Ice.lsp.servers`
+Set this if you want to associate a formatter with a particular lsp server; the formatter will be automatically set up by null-ls.
 
-The lsp servers to load.
-
-Note that these servers do not always have the same name as displayed in Mason (for example, while you see "lua-language-server" in Mason, the item you enter here should be "lua_ls"; check [this](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md) for more details)!
-
-### `Ice.lsp["server-config]`
-
-A table that contains the configuration for the servers. Each field is a function that returns the configuration table for the server and the field name is the same as entered in `Ice.lsp.servers`. For example:
+For example:
 
 ```lua
-Ice.plugins["server-config"].lua_ls = function()
-    local runtime_path = vim.split(package.path, ";")
-    table.insert(runtime_path, "lua/?.lua")
-    table.insert(runtime_path, "lua/?/init.lua")
-    return vim.tbl_extend("force", Ice.plugins["server-config"].default(), {
+["json-lsp"] = {
+    formatter = "prettier",
+}
+```
+
+### `setup`
+
+This can either be a table that you use for `nvim-lspconfig` or a function that returns such a table. For example:
+
+```lua
+gopls = {
+    formatter = "gofumpt",
+    setup = {
         settings = {
-            Lua = {
-                runtime = {
-                    version = "LuaJIT",
-                    path = runtime_path,
-                },
-                diagnostics = {
-                    globals = { "vim" },
-                },
-                workspace = {
-                    library = vim.api.nvim_get_runtime_file("", true),
-                    checkThirdParty = false,
-                },
-                telemetry = {
-                    enable = false,
+            gopls = {
+                analyses = {
+                    unusedparams = true,
                 },
             },
         },
-    })
-end
+    },
+}
 ```
+
+### `managed_by_plugin`
+
+This is a special field. You might notice that there are fields in the default setup whose name are not found in mason, like `rust` and `flutter`. These are handled not by the conventional way of setting up an lsp, but are rather dealt with by external plugins. For these languages, you might want to explicitly set `managed_by_plugin` to `true`, which is `false` by default.
+
+You might wonder why this is necessary: why can we not just omit the table altogether? That is because we have one further field.
+
+### `enabled`
+
+Another boolean value that indicates whether a language is enabled. The value is `false` by default. IceNvim has presets for many languages but people probably do not want to enable all of them, especially upon the first startup, as mason would then start to download a lot of things which is quite time-consuming. The only enabled language is **lua**, by the name of `lua-language-server`.
+
+The existence of this field answers the question above: we need the `managed_by_plugin` field because we also need to specify whether we want these plugin-handled languages to be enabled. If IceNvim is not informed that a particular language should not be handled by nvim-lspconfig, it would just do the same setup for that language which naturally leads to errors.
 
 ## Keymap
 
@@ -150,7 +153,15 @@ Ice.plugins.bufferline.keys = {
 
 ### Lsp-Related Keys
 
-These are stored in `Ice.lsp.keymap`. `Ice.lsp.keymap.mapLsp` follows the same mapping rule as `Ice.keymap.general`, but `Ice.lsp.keymap.cmp` follows a different rule which you can either check out at `lua/plugins/lsp.lua` or at the [documentation](https://github.com/hrsh7th/nvim-cmp?tab=readme-ov-file#setup) of nvim-cmp.
+These are stored in `Ice.lsp.keymap`. `Ice.lsp.keymap.mapLsp` follows the same mapping rule as `Ice.keymap.general`, but `Ice.lsp.keymap.cmp` follows a different rule. That is, we are mapping keys to a short description of a command. The implementation of these short commands are handled elsewhere, and this allows you to have a easier way of changing the key bindings. The commands and their default key bindings are:
+
+- `show_completion`: <kbd>&lt;A-.&gt;</kbd>
+- `hide_completion`: <kbd>&lt;A-,&gt;</kbd>
+- `prev_item`: <kbd>&lt;C-k&gt;</kbd>
+- `next_item`: <kbd>&lt;C-j&gt;</kbd>
+- `confirm`: <kbd>&lt;Tab&gt;</kbd>
+- `doc_up`: <kbd>&lt;C-u&gt;</kbd>
+- `doc_down`: <kbd>&lt;C-d&gt;</kbd>
 
 ## Colorscheme
 
