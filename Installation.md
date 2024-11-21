@@ -11,6 +11,7 @@ For IceNvim to function properly, you will need to install these dependencies. Y
 - gcc
 - gzip / 7zip
 - node and npm
+- yarn
 - python3 and pip3
 - ripgrep
 - wget
@@ -23,6 +24,8 @@ Also, if you are using Linux, you will also be needing these:
 - zip
 
 Some of the packages might be under different names with different package managers.
+
+To verify if these are installed, try opening neovim with `nvim --noplugin` and then running `checkhealth core`.
 
 ## Installation
 
