@@ -9,6 +9,7 @@ For IceNvim to function properly, you will need to install these dependencies. Y
 - curl
 - fd
 - gcc
+- cmake
 - gzip / 7zip
 - node and npm
 - yarn
