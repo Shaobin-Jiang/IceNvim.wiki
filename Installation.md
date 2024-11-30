@@ -25,7 +25,7 @@ Also, if you are using Linux, you will also be needing these:
 
 Some of the packages might be under different names with different package managers.
 
-To verify if these are installed, try opening neovim with `nvim --noplugin` and then running `checkhealth core`.
+To verify if these are installed, try opening neovim with `nvim --noplugin` and then running `IceHealth`.
 
 ## Installation
 
@@ -33,7 +33,7 @@ On Windows:
 
 `git clone https://github.com/Shaobin-Jiang/IceNvim "$env:LOCALAPPDATA\nvim"`
 
-On Linux:
+On MacOS:
 
 `git clone https://github.com/Shaobin-Jiang/IceNvim ~/.config/nvim`
 
@@ -43,7 +43,7 @@ You can then run `nvim` in your terminal. IceNvim will still have some additiona
 
 ### Automatic IME Switching
 
-For users who use IME a lot, switching modes in neovim can be a pain in the \*\*\*. IceNvim deals with this by automatically switching the input method to English when it is not in insert mode. For Windows / WSL users, to enable this functionality, [im-select.exe](https://github.com/daipeihust/im-select/raw/master/win/out/x86/im-select.exe) will be needed.
+For users who use IME a lot, switching modes in neovim can be a pain in the \*\*\*. IceNvim deals with this by automatically switching the input method to English when it is not in insert mode. For Windows / WSL, to enable this functionality, [im-select.exe](https://github.com/daipeihust/im-select/raw/master/win/out/x86/im-select.exe) will be needed.
 
 After downloading it, the executable needs to be placed in the `bin` directory in the neovim configuration directory. You will need to create one if there is no such directory.
 
@@ -51,6 +51,13 @@ Additionally, if you are using wsl, you might have to do this:
 
 ```bash
 chmod +x ~/.config/nvim/bin/im-select.exe
+```
+
+MacOS users need im-select as well to enable this feature, but no manual download is necessary. You just have to run this:
+
+```bash
+brew tap daipeihust/tap
+brew install im-select
 ```
 
 Note that for Linux users, IME switching is also supported for Fcitx5.
